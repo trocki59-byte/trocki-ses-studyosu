@@ -1,0 +1,43 @@
+name: Uygulama kontrolleri
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.11', '3.12']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - uses: actions/cache@v4
+        with:
+          path: data/models
+          key: piper-dfki-2844717f-v1
+      - name: Gerçek Türkçe ses üretimi
+        run: python scripts/smoke.py --download
+      - name: Windows çift tık kurulum kontrolü
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: KUR.cmd --no-pause
+
+  package:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git archive --format=zip --prefix=trocki-ses-studyosu/ HEAD -o trocki-ses-studyosu.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trocki-ses-studyosu
+          path: trocki-ses-studyosu.zip

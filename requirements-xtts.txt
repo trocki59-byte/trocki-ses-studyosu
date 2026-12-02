@@ -1,0 +1,5 @@
+-r requirements.txt
+coqui-tts==0.28.0
+transformers>=4.57,<5
+# Coqui's punctuation module imports six without declaring it.
+six==1.17.0
