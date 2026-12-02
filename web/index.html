@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d34">
+  <title>Trocki Ses Stüdyosu</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Trocki Ses Stüdyosu ana sayfa"><img src="./icon.svg" width="37" height="37" alt=""><span>TROCKI<span class="brand-sub">SES STÜDYOSU</span></span></a>
+    <span class="local-badge"><span class="dot"></span> Tarayıcıda · Kurulumsuz</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">KELİMELERDEN HİKÂYELERE</p><h1>Hikâyene bir <em>ses ver.</em></h1><p class="subtitle">Bir masal, bir belgesel, senin hikâyen. Yaz, anlatıcını seç ve dinle.</p></div>
+      <div class="intro-mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </section>
+    <div class="workspace">
+      <section class="editor card" aria-labelledby="editor-title">
+        <div class="card-header"><div class="heading-group"><span class="step">01</span><h2 id="editor-title">Hikâyen</h2></div><div class="editor-tools"><button id="example" class="text-button" type="button">Örnek metin</button><label class="file-button" for="text-file">TXT aç <span aria-hidden="true">↗</span></label><input type="file" id="text-file" accept=".txt,text/plain" hidden></div></div>
+        <label for="story" class="sr-only">Seslendirilecek hikâye metni</label>
+        <textarea id="story" maxlength="10000" spellcheck="false" placeholder="Bir varmış, bir yokmuş…&#10;&#10;Anlatılmayı bekleyen her hikâye, bir kelimeyle başlar. Hikâyeni buraya yaz ya da bir metin dosyası aç."></textarea>
+        <div class="editor-footer"><span id="word-count">0 kelime</span><span><span id="char-count">0</span> / 10.000 karakter</span></div>
+        <div class="editor-note"><span aria-hidden="true">↳</span><p>Duraklamalar için noktalama, sahne geçişleri için boş satır kullan. Metnin değiştirilmeden okunur.</p></div>
+      </section>
+      <aside class="settings card" aria-labelledby="settings-title">
+        <div class="card-header"><div class="heading-group"><span class="step">02</span><h2 id="settings-title">Anlatımını seç</h2></div><span class="small-tag">YEREL SES</span></div>
+        <div class="settings-body">
+          <label class="field-label" for="engine">Ses motoru</label>
+          <select id="engine"><option value="mms">Türkçe AI · Tarayıcıda çalışır</option></select>
+          <p id="engine-help" class="field-help">Program kurulmaz. Tek Türkçe anlatıcı; ses cihazında üretilir.</p>
+          <div id="model-setup" class="setup-box">
+            <div class="setup-title"><span class="dot amber"></span><strong id="setup-title">Ses modelini hazırla</strong></div>
+            <p id="setup-description">İlk kullanımda yaklaşık 38 MB ses modeli ve çalıştırma dosyaları tarayıcıya indirilir. Program kurulmaz.</p>
+
+            <label class="check-row license"><input id="license" type="checkbox"><span><a id="license-link" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">Model lisansını</a> okudum; ticari olmayan kullanım koşullarını kabul ediyorum.</span></label>
+            <button id="setup-button" class="secondary-button" type="button">Sesi tarayıcıda hazırla</button>
+          </div>
+          <div id="model-ready" class="ready-note" hidden><span class="dot"></span> Ses modeli bu sekmede hazır</div>
+          <label class="field-label" for="voice">Anlatıcı</label><select id="voice"><option value="default">Türkçe · MMS anlatıcı</option></select>
+          <fieldset class="style-fieldset"><legend class="field-label">Anlatım tarzı</legend>
+            <div class="style-grid">
+              <label class="style-option"><input type="radio" name="style" value="fairy" checked><span><span class="style-symbol" aria-hidden="true">☾</span><strong>Masal</strong><small>Sıcak, yavaş</small></span></label>
+              <label class="style-option"><input type="radio" name="style" value="documentary"><span><span class="style-symbol" aria-hidden="true">◎</span><strong>Belgesel</strong><small>Sakin, ölçülü</small></span></label>
+              <label class="style-option"><input type="radio" name="style" value="natural"><span><span class="style-symbol" aria-hidden="true">≋</span><strong>Doğal</strong><small>Günlük akış</small></span></label>
+            </div>
+          </fieldset>
+          <div class="range-header"><label class="field-label" for="speed">Okuma hızı</label><output id="speed-value" for="speed">1,00×</output></div>
+          <input id="speed" type="range" min="0.7" max="1.3" value="1" step="0.05"><div class="range-ends"><span>Daha yavaş</span><span>Daha hızlı</span></div>
+          <div class="range-header"><label class="field-label" for="pause">Cümle arası duraklama</label><output id="pause-value" for="pause">0,4 sn</output></div>
+          <input id="pause" type="range" min="0" max="1.5" value="0.4" step="0.1">
+          <label class="check-row adaptive"><input id="adaptive" type="checkbox" checked><span><strong>Metne göre tempo</strong><small>Noktalama ve paragraflara göre tempo. Hız ayarı ses perdesini de etkileyebilir.</small></span></label>
+        </div>
+      </aside>
+    </div>
+    <section class="production card" aria-labelledby="production-title">
+      <div class="production-top"><div class="heading-group"><span class="step">03</span><div><h2 id="production-title">Sözcükler ses bulsun.</h2><p id="production-help">Önce kısa bir paragrafla sesini dene.</p></div></div><button id="generate" class="primary-button" type="button" disabled><span aria-hidden="true">▶</span> Hikâyeyi seslendir</button></div>
+      <div id="job-panel" hidden><div class="job-header"><p id="job-message" role="status" aria-live="polite"></p><button id="cancel" class="text-button" type="button" hidden>Durdur</button></div><progress id="progress" max="100" value="0" aria-label="Seslendirme ilerlemesi"></progress></div>
+      <p id="error" class="error-box" role="alert" hidden></p>
+      <div id="result" class="result" hidden><div class="result-label"><span class="dot"></span><strong>Hikâyen dinlemeye hazır.</strong><span id="audio-info">WAV · Kayıpsız ses</span></div><div class="player-row"><audio id="player" controls preload="metadata" aria-label="Seslendirilen hikâye"></audio><a id="download" class="secondary-button" download="Trocki-Ses-Studyosu-hikaye.wav">WAV indir <span aria-hidden="true">↓</span></a></div></div>
+    </section>
+    <footer><span>TROCKI <span class="footer-divider">/</span> Kelimelerin bir sesi var.</span><span>Python yok. Kurulum yok. Ücretli API yok.</span></footer>
+    <details class="about"><summary>Ses kalitesi ve gizlilik</summary><p>Türkçe MMS ses modeli, Transformers.js ve WebAssembly ile doğrudan tarayıcında çalışır. Metnin seslendirme sunucusuna gönderilmez. İlk kullanımda model ve çalıştırma dosyaları Hugging Face / jsDelivr üzerinden indirilir; tarayıcın izin verirse önbelleğe alınır. Ücretsiz kişisel kullanım içindir; model lisansı CC BY-NC 4.0.</p><p>Tek anlatıcı vardır. Masal ve belgesel tarzları tempo ile duraklamayı ayarlar; anlamı yorumlayan duygu analizi veya insan oyunculuğu garanti edilmez. Hız değişikliği ses perdesini etkileyebilir. Bu hafif tarayıcı modeli XTTS ile aynı kalitede değildir. Güncel Chrome veya Edge önerilir. En fazla 10.000 karakter; uzun metinleri bölümler halinde seslendir. Sayfayı yenilemeden önce ses dosyanı indir.</p><p>Kaynaklar: <a href="https://huggingface.co/facebook/mms-tts-tur" target="_blank" rel="noopener">Meta MMS Türkçe</a> · <a href="https://huggingface.co/payam1394/traxlate-mms-tts-tur" target="_blank" rel="noopener">ONNX dönüştürmesi</a> · <a href="https://github.com/trocki59-byte/trocki-ses-studyosu" target="_blank" rel="noopener">GitHub projesi</a></p></details>
+  </main>
+</body>
+</html>

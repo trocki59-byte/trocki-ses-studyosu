@@ -1,0 +1,11 @@
+{
+  "name": "trocki-ses-studyosu",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build web --base=./ --outDir ../dist --emptyOutDir",
+    "test": "node tests/browser.test.mjs"
+  },
+  "dependencies": {"@huggingface/transformers": "3.8.1"},
+  "devDependencies": {"vite": "6.4.6"}
+}

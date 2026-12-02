@@ -7,3 +7,6 @@ outputs/
 *.zip
 .pytest_cache/
 .superpowers/
+node_modules/
+dist/
+.npm-cache/
